@@ -570,6 +570,7 @@ html[data-lang="zh"] .door-list b { letter-spacing: 0; }
 }
 
 @media (max-width: 940px) {
+  .nav-links { display: none; }
   .hero-grid { grid-template-columns: 1fr; gap: 44px; }
   .hero h1 { font-size: clamp(52px, 10vw, 84px); }
   .hero-word { font-size: 30vw; bottom: 0; opacity: .7; }
