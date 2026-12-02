@@ -1,0 +1,452 @@
+﻿<!DOCTYPE html>
+<html lang="en" data-lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Global Vertical — Canada Freight, Door to Door</title>
+<meta name="description" content="Air and ocean freight from Shenzhen to Canada. DDP, door-to-door, instant USD quotes in four speeds. 15-day validity.">
+<meta name="theme-color" content="#0A1521">
+<link rel="icon" href="logo.png">
+<link rel="stylesheet" href="fonts.css">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- ============================ NAV ============================ -->
+<header class="nav" id="top">
+  <div class="wrap nav-inner">
+    <a class="brand" href="admin.html" aria-label="Global Vertical — staff access">
+      <img src="logo.png" alt="Global Vertical" width="199" height="73">
+    </a>
+    <nav class="nav-links" aria-label="Primary">
+      <a href="#lane"><span class="t-en">The lane</span><span class="t-zh">专线</span></a>
+      <a href="#rates"><span class="t-en">Rates</span><span class="t-zh">价格</span></a>
+      <a href="#door"><span class="t-en">Door delivery</span><span class="t-zh">到门派送</span></a>
+      <a href="#restrictions"><span class="t-en">Restrictions</span><span class="t-zh">限制条款</span></a>
+      <a href="#contact"><span class="t-en">Contact</span><span class="t-zh">联系</span></a>
+    </nav>
+    <div class="nav-right">
+      <button class="lang" id="langToggle" type="button" aria-label="Switch language">
+        <span data-lang-opt="en">EN</span><i>/</i><span data-lang-opt="zh">中文</span>
+      </button>
+      <a class="btn btn-ink btn-sm" href="#quote"><span class="t-en">Get a quote</span><span class="t-zh">立即报价</span></a>
+    </div>
+  </div>
+</header>
+
+<main>
+<!-- ============================ HERO ============================ -->
+<section class="hero">
+  <svg class="hero-art" viewBox="0 0 1300 760" fill="none" aria-hidden="true">
+    <path d="M-40 690C240 640 330 360 640 260S1080 190 1340 40" stroke="#B07A45" stroke-opacity=".38" stroke-width="1.1" stroke-dasharray="2 8"/>
+    <path d="M-40 730C260 690 380 430 700 340S1120 270 1380 120" stroke="#0A1521" stroke-opacity=".08" stroke-width="1"/>
+    <circle cx="640" cy="260" r="4.5" fill="#B07A45"/>
+    <circle cx="640" cy="260" r="16" stroke="#B07A45" stroke-opacity=".28"/>
+    <circle cx="1340" cy="40" r="4" fill="#C9502A"/>
+  </svg>
+  <span class="hero-word" aria-hidden="true">CANADA</span>
+
+  <div class="wrap hero-grid">
+    <div class="hero-copy">
+      <div class="eyebrow reveal">
+        <span class="dot"></span>
+        <span class="t-en">Canada direct · DDP · Rate card <b id="heroVersion">2026.12</b></span>
+        <span class="t-zh">加拿大专线 · 包税到门 · <b id="heroVersionZh">2026.12</b> 价格表</span>
+      </div>
+
+      <h1 class="display reveal">
+        <span class="t-en">Canada.<br><em>Door to door.</em></span>
+        <span class="t-zh">加拿大<br><em>门到门交付。</em></span>
+      </h1>
+
+      <p class="lede reveal">
+        <span class="t-en">Air and ocean freight from Shenzhen to every Canadian province — cleared, duty-paid and delivered. One quote, four speeds, and no surprises at the door.</span>
+        <span class="t-zh">从深圳到加拿大各省的空运与海运——清关、缴税、派送一次搞定。一次报价、四档时效，到门没有任何隐藏费用。</span>
+      </p>
+
+      <div class="hero-meta reveal">
+        <div><b>4</b><span><span class="t-en">lanes</span><span class="t-zh">档渠道</span></span></div>
+        <div><b>21</b><span><span class="t-en">kg minimum</span><span class="t-zh">公斤起运</span></span></div>
+        <div><b>15</b><span><span class="t-en">day validity</span><span class="t-zh">天有效期</span></span></div>
+      </div>
+
+      <div class="hero-note reveal">
+        <span class="rule"></span>
+        <span class="t-en">Duties &amp; taxes included · USD pricing · Door delivery on every lane</span>
+        <span class="t-zh">含关税与税费 · 美金报价 · 全部渠道门到门</span>
+      </div>
+    </div>
+
+    <!-- ------------------------- QUOTE CARD ------------------------- -->
+    <div class="quote-card reveal" id="quote">
+      <div class="quote-head">
+        <div>
+          <div class="kicker"><span class="t-en">Instant quote</span><span class="t-zh">即时报价</span></div>
+          <h2><span class="t-en">Build your shipment</span><span class="t-zh">填写货物信息</span></h2>
+        </div>
+        <div class="chip"><span class="t-en">USD · DDP</span><span class="t-zh">美金 · 包税</span></div>
+      </div>
+
+      <form id="quoteForm" novalidate>
+        <div class="field">
+          <label for="qCustomer"><span class="t-en">Your name / company <i>optional</i></span><span class="t-zh">您的姓名 / 公司 <i>选填</i></span></label>
+          <input id="qCustomer" name="customer" type="text" autocomplete="name" placeholder="e.g. Northline Trading">
+        </div>
+
+        <div class="field">
+          <label for="qProduct"><span class="t-en">Product</span><span class="t-zh">品名</span></label>
+          <input id="qProduct" name="product" type="text" required placeholder="e.g. LED desk lamps">
+        </div>
+
+        <div class="row2">
+          <div class="field">
+            <label for="qWeight"><span class="t-en">Weight <i>kg</i></span><span class="t-zh">重量 <i>公斤</i></span></label>
+            <input id="qWeight" name="weightKg" type="number" min="1" step="0.1" inputmode="decimal" required placeholder="120">
+          </div>
+          <div class="field">
+            <label for="qCbm"><span class="t-en">Volume <i>CBM</i></span><span class="t-zh">体积 <i>立方</i></span></label>
+            <input id="qCbm" name="cbm" type="number" min="0.01" step="0.001" inputmode="decimal" required placeholder="0.85">
+          </div>
+        </div>
+
+        <div class="row2">
+          <div class="field">
+            <label for="qPostal"><span class="t-en">Postal code</span><span class="t-zh">邮编</span></label>
+            <input id="qPostal" name="postal" type="text" required placeholder="M5V 2T6" autocomplete="postal-code">
+          </div>
+          <div class="field">
+            <label for="qCity"><span class="t-en">City <i>optional</i></span><span class="t-zh">城市 <i>选填</i></span></label>
+            <input id="qCity" name="city" type="text" placeholder="Toronto">
+          </div>
+        </div>
+
+        <div class="field">
+          <label><span class="t-en">Delivery address type</span><span class="t-zh">收货地址类型</span></label>
+          <div class="seg" role="radiogroup" aria-label="Delivery address type">
+            <label><input type="radio" name="addressType" value="fba"><span><span class="t-en">Amazon FBA</span><span class="t-zh">亚马逊仓</span></span></label>
+            <label><input type="radio" name="addressType" value="business"><span><span class="t-en">Business</span><span class="t-zh">商业地址</span></span></label>
+            <label><input type="radio" name="addressType" value="residential" checked><span><span class="t-en">Residential</span><span class="t-zh">私人地址</span></span></label>
+          </div>
+        </div>
+
+        <div class="field">
+          <label for="qCargo"><span class="t-en">Cargo type</span><span class="t-zh">货物类型</span></label>
+          <div class="select-wrap">
+            <select id="qCargo" name="cargoType">
+              <option value="general">General cargo / 普货</option>
+              <option value="battery">Battery · power bank / 带电</option>
+              <option value="liquid">Liquid · paste / 液体膏体</option>
+              <option value="branded">Branded goods / 品牌货</option>
+            </select>
+          </div>
+        </div>
+
+        <button class="btn btn-solid btn-block" type="submit" id="quoteSubmit">
+          <span class="t-en">Get my quote</span><span class="t-zh">获取美金报价</span>
+          <svg width="18" height="10" viewBox="0 0 18 10" fill="none" aria-hidden="true"><path d="M0 5h16M12 1l4 4-4 4" stroke="currentColor" stroke-width="1.2"/></svg>
+        </button>
+        <p class="form-note">
+          <span class="t-en">No sign-up · 21 kg minimum · quote valid 15 days</span>
+          <span class="t-zh">无需注册 · 21 公斤起运 · 报价有效期 15 天</span>
+        </p>
+        <p class="form-error" id="formError" role="alert"></p>
+      </form>
+    </div>
+  </div>
+</section>
+
+<!-- ============================ TICKER ============================ -->
+<div class="ticker" aria-hidden="true">
+  <div class="ticker-track" id="tickerTrack">
+    <span>Vancouver</span><i></i><span>Toronto</span><i></i><span>Montreal</span><i></i><span>Calgary</span><i></i><span>Ottawa</span><i></i><span>Winnipeg</span><i></i><span>Edmonton</span><i></i><span>Quebec City</span><i></i>
+    <span>Vancouver</span><i></i><span>Toronto</span><i></i><span>Montreal</span><i></i><span>Calgary</span><i></i><span>Ottawa</span><i></i><span>Winnipeg</span><i></i><span>Edmonton</span><i></i><span>Quebec City</span><i></i>
+  </div>
+</div>
+
+<!-- ============================ RESULTS ============================ -->
+<section class="results" id="results" hidden aria-live="polite">
+  <div class="wrap">
+    <div class="results-head">
+      <div>
+        <div class="eyebrow light"><span class="dot"></span><span class="t-en">Your quotation</span><span class="t-zh">您的报价</span></div>
+        <h2 class="display light">
+          <span class="t-en">Pickup, or all the way to the door.</span>
+          <span class="t-zh">海外仓自提，或直接送到门。</span>
+        </h2>
+        <p class="results-sub" id="resultsSub"></p>
+      </div>
+      <div class="ref-box">
+        <div class="ref-k"><span class="t-en">Reference</span><span class="t-zh">报价单号</span></div>
+        <div class="ref-v" id="refValue">—</div>
+        <div class="ref-k"><span class="t-en">Valid until</span><span class="t-zh">有效期至</span></div>
+        <div class="ref-v small" id="validValue">—</div>
+        <a class="btn btn-ghost-light" id="pdfBtn" href="#" target="_blank" rel="noopener">
+          <span class="t-en">Download PDF</span><span class="t-zh">下载 PDF 报价单</span>
+        </a>
+      </div>
+    </div>
+
+    <div class="wh-strip" id="whStrip" hidden></div>
+
+    <div class="tier-grid" id="tierGrid"></div>
+    <div class="results-notes" id="resultNotes"></div>
+  </div>
+</section>
+
+<!-- ============================ LANE ============================ -->
+<section class="section" id="lane">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="eyebrow"><span class="dot"></span><span class="t-en">01 — The lane</span><span class="t-zh">01 — 专线流程</span></div>
+      <h2 class="display"><span class="t-en">One route. No hand-offs.</span><span class="t-zh">一条链路，全程可控。</span></h2>
+      <p class="sec-lede">
+        <span class="t-en">We book, clear and deliver on our own account — from the Shenzhen warehouse to the consignee's door. The same team answers before and after the cargo moves.</span>
+        <span class="t-zh">订舱、清关、派送全部由我方账号操作——从深圳仓库到收件人门口。货物出运前后，都是同一个团队对接。</span>
+      </p>
+    </div>
+
+    <div class="steps">
+      <article class="step reveal">
+        <div class="step-n">01</div>
+        <h3><span class="t-en">Pickup &amp; export</span><span class="t-zh">提货与出口</span></h3>
+        <p><span class="t-en">We collect from your supplier, check cartons and file the export declaration in Shenzhen.</span><span class="t-zh">上门提货、验箱，在深圳完成出口报关。</span></p>
+      </article>
+      <article class="step reveal">
+        <div class="step-n">02</div>
+        <h3><span class="t-en">Ocean or air</span><span class="t-zh">海运或空运</span></h3>
+        <p><span class="t-en">Matson CLX, COSCO direct sailing or daily air uplift — booked on the lane you chose.</span><span class="t-zh">美森 CLX、中远直航或每日空运板位，按您选择的渠道订舱。</span></p>
+      </article>
+      <article class="step reveal">
+        <div class="step-n">03</div>
+        <h3><span class="t-en">DDP clearance</span><span class="t-zh">包税清关</span></h3>
+        <p><span class="t-en">Duties and taxes are paid by us. One invoice, no customs bill landing on your customer.</span><span class="t-zh">关税与税费由我方承担，一张发票结清，客户不会收到海关账单。</span></p>
+      </article>
+      <article class="step reveal">
+        <div class="step-n">04</div>
+        <h3><span class="t-en">Door delivery</span><span class="t-zh">到门派送</span></h3>
+        <p><span class="t-en">Truck or UPS to FBA, commercial or residential — appointment and liftgate arranged.</span><span class="t-zh">卡车或 UPS 派送至亚马逊仓、商业或私人地址，可预约、可带尾板。</span></p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ============================ RATES ============================ -->
+<section class="section section-paper" id="rates">
+  <div class="wrap">
+    <div class="sec-head split-head">
+      <div>
+        <div class="eyebrow"><span class="dot"></span><span class="t-en">02 — Rate card</span><span class="t-zh">02 — 价格表</span></div>
+        <h2 class="display"><span class="t-en">Sample door-to-door rates.</span><span class="t-zh">到门参考价。</span></h2>
+      </div>
+      <p class="sec-lede right">
+        <span class="t-en">All-in USD per kg for a 100 kg commercial shipment, duties and last-mile included. Your quote is recalculated on actual weight and volume.</span>
+        <span class="t-zh">100 公斤商业地址、包税到门的每公斤美金价。实际报价按货物实重与体积重计算。</span>
+      </p>
+    </div>
+
+    <div class="table-wrap">
+      <table class="rate-table" id="rateTable">
+        <thead>
+          <tr>
+            <th><span class="t-en">Destination</span><span class="t-zh">目的地</span></th>
+            <th><span class="t-en">Standard sea</span><span class="t-zh">普船</span></th>
+            <th><span class="t-en">Fast sea</span><span class="t-zh">快船</span></th>
+            <th><span class="t-en">Air express</span><span class="t-zh">空运特快</span></th>
+            <th><span class="t-en">Priority air</span><span class="t-zh">香港蓝单</span></th>
+          </tr>
+        </thead>
+        <tbody id="rateBody"></tbody>
+      </table>
+    </div>
+    <p class="table-note">
+      <span class="t-en">Indicative only — residential addresses, batteries and remote postcodes may carry confirmed surcharges. Rates updated monthly from the carrier tariff.</span>
+      <span class="t-zh">仅供参考——私人地址、带电货物及偏远邮编可能产生确认后的附加费。价格每月随船司报价更新。</span>
+    </p>
+  </div>
+</section>
+
+<!-- ============================ DOOR ============================ -->
+<section class="section section-sand" id="door">
+  <div class="wrap door-grid">
+    <div>
+      <div class="eyebrow"><span class="dot"></span><span class="t-en">03 — Warehouse &amp; last mile</span><span class="t-zh">03 — 海外仓与尾程</span></div>
+      <h2 class="display"><span class="t-en">Nearest warehouse first.<br>Then the door.</span><span class="t-zh">先找最近海外仓，<br>再算到门费用。</span></h2>
+      <p class="sec-lede">
+        <span class="t-en">We read your address, pick the closer of our Vancouver and Toronto warehouses, then price pickup at that warehouse and door delivery from it — by real distance, not by postcode guesswork.</span>
+        <span class="t-zh">系统会按您的地址判断离温哥华仓还是多伦多仓更近，再分别报出「该仓自提价」与「从该仓到门价」——按真实距离计价，不靠邮编猜。</span>
+      </p>
+      <ul class="door-list">
+        <li><b><span class="t-en">Pickup</span><span class="t-zh">海外仓自提</span></b><span class="t-en">Collect at the nearest GV warehouse — 3 days free storage, then USD 15/CBM/week; loading arranged by you. The cheapest plan by design.</span><span class="t-zh">到最近的 GV 海外仓自提——免仓 3 天，之后按 15 美金/立方/周计仓储；装车由客户安排。天然是最便宜的方案。</span></li>
+        <li><b><span class="t-en">Door</span><span class="t-zh">到门派送</span></b><span class="t-en">Truck or UPS from the same warehouse: residential, appointment and liftgate included in the zone price.</span><span class="t-zh">由同一个海外仓卡车或 UPS 派送：私人地址、预约、尾板都含在区域内。</span></li>
+        <li><b><span class="t-en">Distance</span><span class="t-zh">距离计价</span></b><span class="t-en">The last-mile line grows with the real road distance from the warehouse, so remote addresses are priced honestly instead of being refused.</span><span class="t-zh">尾程费用按仓库到地址的实际距离递增，偏远地址也能如实报价，而不是直接拒收。</span></li>
+      </ul>
+    </div>
+
+    <div class="zone-card">
+      <div class="zone-head">
+        <span class="t-en">Door delivery estimate</span><span class="t-zh">到门费用估算</span>
+        <i>USD</i>
+      </div>
+      <table class="zone-table">
+        <thead>
+          <tr>
+            <th><span class="t-en">From warehouse</span><span class="t-zh">距海外仓</span></th>
+            <th><span class="t-en">Commercial</span><span class="t-zh">商业</span></th>
+            <th><span class="t-en">Residential</span><span class="t-zh">私人</span></th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td><span class="t-en">0–100 km</span><span class="t-zh">0–100 公里</span></td><td>from $20</td><td>from $34</td></tr>
+          <tr><td><span class="t-en">101–250 km</span><span class="t-zh">101–250 公里</span></td><td>from $32</td><td>from $48</td></tr>
+          <tr><td><span class="t-en">251–500 km</span><span class="t-zh">251–500 公里</span></td><td>from $46</td><td>from $68</td></tr>
+          <tr><td><span class="t-en">501–1000 km</span><span class="t-zh">501–1000 公里</span></td><td>from $66</td><td>from $92</td></tr>
+          <tr><td><span class="t-en">1000 km +</span><span class="t-zh">1000 公里以上</span></td><td>from $95</td><td>from $125</td></tr>
+        </tbody>
+      </table>
+      <p class="zone-note">
+        <span class="t-en">Per chargeable kg plus a minimum call-out, measured from the nearest GV warehouse. Liftgate, appointment, inside delivery and re-delivery are included within the minimum.</span>
+        <span class="t-zh">按每计费公斤加最低出车费，起点为最近的 GV 海外仓。尾板、预约、入室及二次派送已包含在最低收费内。</span>
+      </p>
+      <div class="zone-foot">
+        <span>DDP</span>
+        <span class="t-en">Duties &amp; taxes paid</span><span class="t-zh">关税与税费已付</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================ RESTRICTIONS ============================ -->
+<section class="section" id="restrictions">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="eyebrow"><span class="dot"></span><span class="t-en">04 — Before you book</span><span class="t-zh">04 — 出货前须知</span></div>
+      <h2 class="display"><span class="t-en">Packaging, restrictions, reality.</span><span class="t-zh">包装、限制与真实规则。</span></h2>
+      <p class="sec-lede">
+        <span class="t-en">Canadian customs is strict and the carrier tariff is unforgiving. These are the rules that decide whether your cargo clears — read them before the cartons leave the factory.</span>
+        <span class="t-zh">加拿大海关查验严格，船司条款也不留余地。以下规则决定您的货能否顺利清关——请在工厂发货前逐条确认。</span>
+      </p>
+    </div>
+
+    <div class="cards6">
+      <article class="rcard reveal">
+        <div class="rcard-n">01</div>
+        <h3><span class="t-en">Prohibited goods</span><span class="t-zh">禁运品</span></h3>
+        <p><span class="t-en">Narcotics, weapons, ammunition, counterfeit brands, currency, fireworks, flammable liquids, compressed gas, fresh food, seeds, plants and unapproved animal products are refused.</span><span class="t-zh">毒品、武器、弹药、仿牌、货币、烟花、易燃液体、压缩气体、生鲜食品、种子、植物及未检疫动物制品一律拒收。</span></p>
+      </article>
+      <article class="rcard reveal">
+        <div class="rcard-n">02</div>
+        <h3><span class="t-en">Packaging &amp; size</span><span class="t-zh">包装与尺寸</span></h3>
+        <p><span class="t-en">Cartons only on express lanes, “Made in China” on every box. Max 23 kg per piece, longest side 120 cm, second side 75 cm, girth 270 cm. Wooden crates need ISPM 15 fumigation.</span><span class="t-zh">空运仅接纸箱，外箱须有 “Made in China”。单件不超过 23 公斤，最长边 120 厘米、第二边 75 厘米、围长 270 厘米。木箱需 ISPM 15 熏蒸。</span></p>
+      </article>
+      <article class="rcard reveal">
+        <div class="rcard-n">03</div>
+        <h3><span class="t-en">Batteries &amp; liquids</span><span class="t-zh">带电与液体</span></h3>
+        <p><span class="t-en">Batteries need MSDS, UN38.3 and a valid transport report. Liquids, pastes and powders go by sea only and must be declared. Air lanes do not accept liquids.</span><span class="t-zh">电池需提供 MSDS、UN38.3 及有效运输鉴定报告。液体、膏体、粉末仅走海运且必须如实申报；空运渠道不接液体。</span></p>
+      </article>
+      <article class="rcard reveal">
+        <div class="rcard-n">04</div>
+        <h3><span class="t-en">Amazon FBA</span><span class="t-zh">亚马逊入仓</span></h3>
+        <p><span class="t-en">One postcode = one shipment. FBA labels on every carton, Shipment ID and warehouse code on the booking, invoice and packing list matching the goods exactly.</span><span class="t-zh">一个邮编为一票货。每箱贴 FBA 标签，订舱注明 Shipment ID 与仓库代码，发票与装箱单必须与实物一致。</span></p>
+      </article>
+      <article class="rcard reveal">
+        <div class="rcard-n">05</div>
+        <h3><span class="t-en">Customs documents</span><span class="t-zh">清关文件</span></h3>
+        <p><span class="t-en">Accurate commercial invoice with product, material, use, HS code, quantity, unit value and origin. Missing or late documents are billed at cost.</span><span class="t-zh">商业发票须列明品名、材质、用途、海关编码、数量、单价及原产地。文件缺失或延误产生的费用按实际收取。</span></p>
+      </article>
+      <article class="rcard reveal">
+        <div class="rcard-n">06</div>
+        <h3><span class="t-en">Claims &amp; liability</span><span class="t-zh">理赔与责任</span></h3>
+        <p><span class="t-en">Loss in transit is compensated at RMB 40/kg without freight refund. Damage must be reported within 3 days. Seizure caused by misdeclaration is the shipper’s responsibility.</span><span class="t-zh">运输途中丢失按 40 元/公斤赔付且不退运费；破损须在签收后 3 天内反馈。因申报不实导致的扣关由发货方承担。</span></p>
+      </article>
+    </div>
+
+    <div class="restriction-note">
+      <span class="num">!</span>
+      <p>
+        <span class="t-en"><b>Declare it or lose it.</b> Undeclared batteries, liquids, branded goods or high-value items void the claim and can trigger a RMB 5,000 penalty. When in doubt, send us the product photo and invoice before booking.</span>
+        <span class="t-zh"><b>如实申报，否则后果自负。</b>未申报的带电、液体、品牌货或高货值产品将失去理赔资格，并可能产生 5,000 元罚款。有疑问请在订舱前把产品图片与发票发给我们确认。</span>
+      </p>
+    </div>
+  </div>
+</section>
+
+<!-- ============================ CONTACT ============================ -->
+<section class="contact" id="contact">
+  <div class="wrap">
+    <div class="contact-head">
+      <div class="eyebrow light"><span class="dot"></span><span class="t-en">05 — Talk to a human</span><span class="t-zh">05 — 直接联系我们</span></div>
+      <h2 class="display light"><span class="t-en">Rates are a start.<br><em>We answer.</em></span><span class="t-zh">价格只是开始，<br><em>服务才是关键。</em></span></h2>
+    </div>
+
+    <div class="contact-grid">
+      <a class="contact-card" href="#" id="waLink" target="_blank" rel="noopener">
+        <div class="cc-k">WhatsApp</div>
+        <div class="cc-v" id="waNumber">+852 6349 4145</div>
+        <div class="cc-sub"><span class="t-en">Fastest reply · 09:00–20:00 GMT+8</span><span class="t-zh">回复最快 · 北京时间 09:00–20:00</span></div>
+        <span class="cc-arrow">↗</span>
+      </a>
+
+      <a class="contact-card" href="#" id="mailLink">
+        <div class="cc-k">Email</div>
+        <div class="cc-v" id="mailAddress">hqwkraymond@global-vertical.com</div>
+        <div class="cc-sub"><span class="t-en">Invoices, documents, claims</span><span class="t-zh">发票、文件与理赔</span></div>
+        <span class="cc-arrow">↗</span>
+      </a>
+
+      <div class="contact-card contact-qr">
+        <div>
+          <div class="cc-k">WeChat</div>
+          <div class="cc-v small"><span class="t-en">Scan to add us</span><span class="t-zh">扫码添加微信</span></div>
+          <div class="cc-sub"><span class="t-en">Send the product photo for a same-day answer.</span><span class="t-zh">发产品图片，当天回复。</span></div>
+        </div>
+        <img src="qr.png" alt="Global Vertical WeChat QR code" width="106" height="106">
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+
+<!-- ============================ FOOTER ============================ -->
+<footer class="footer">
+  <div class="wrap footer-top">
+    <div class="footer-brand">
+      <img src="logo-light.png" alt="Global Vertical" width="199" height="73">
+      <p><span class="t-en">Shenzhen → Canada. Ocean, air and priority freight, cleared and delivered on our own account.</span><span class="t-zh">深圳 → 加拿大。海运、空运与极速渠道，自有账号清关与派送。</span></p>
+    </div>
+    <div class="footer-col">
+      <div class="footer-k"><span class="t-en">Explore</span><span class="t-zh">导航</span></div>
+      <a href="#lane"><span class="t-en">The lane</span><span class="t-zh">专线</span></a>
+      <a href="#rates"><span class="t-en">Rate card</span><span class="t-zh">价格表</span></a>
+      <a href="#door"><span class="t-en">Door delivery</span><span class="t-zh">到门派送</span></a>
+      <a href="#restrictions"><span class="t-en">Restrictions</span><span class="t-zh">限制条款</span></a>
+    </div>
+    <div class="footer-col">
+      <div class="footer-k"><span class="t-en">Company</span><span class="t-zh">公司</span></div>
+      <a href="#contact"><span class="t-en">Contact</span><span class="t-zh">联系方式</span></a>
+      <a href="admin.html"><span class="t-en">Staff access</span><span class="t-zh">内部管理</span></a>
+      <a href="#quote"><span class="t-en">Get a quote</span><span class="t-zh">获取报价</span></a>
+    </div>
+    <div class="footer-col">
+      <div class="footer-k"><span class="t-en">Contact</span><span class="t-zh">联系</span></div>
+      <a href="https://wa.me/85263494145" target="_blank" rel="noopener">+852 6349 4145</a>
+      <a href="mailto:hqwkraymond@global-vertical.com">hqwkraymond@global-vertical.com</a>
+      <span class="footer-muted"><span class="t-en">Mon–Sat · 09:00–20:00 (GMT+8)</span><span class="t-zh">周一至周六 · 09:00–20:00（北京时间）</span></span>
+    </div>
+  </div>
+  <div class="wrap footer-bot">
+    <span>© <span id="year">2026</span> Global Vertical Logistics. <span class="t-en">All rights reserved.</span><span class="t-zh">版权所有。</span></span>
+    <span class="footer-fine">
+      <span class="t-en">Quotes valid 15 days · final billing follows measured weight &amp; accessorials · rates by <b id="footVersion">2026.12</b></span>
+      <span class="t-zh">报价有效期 15 天 · 最终以实测重量及附加费结算 · 价格版本 <b id="footVersionZh">2026.12</b></span>
+    </span>
+  </div>
+</footer>
+
+<div class="toast" id="toast" role="status"></div>
+<button class="mobile-cta" id="mobileCta" type="button"><span class="t-en">Get a quote</span><span class="t-zh">立即报价</span><span>↗</span></button>
+
+<script src="pricing.js"></script>
+<script src="rates-data.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

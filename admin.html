@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Global Vertical — Rate Control</title>
+<meta name="robots" content="noindex, nofollow">
+<link rel="icon" href="logo.png">
+<link rel="stylesheet" href="fonts.css">
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="admin.css">
+</head>
+<body class="admin-body">
+
+<!-- ------------------------------ LOGIN ------------------------------ -->
+<section class="login" id="loginView">
+  <div class="login-art" aria-hidden="true"><span>RATE CONTROL</span></div>
+  <div class="login-card">
+    <a class="login-brand" href="index.html"><img src="logo.png" alt="Global Vertical"></a>
+    <div class="login-kicker">Global Vertical · Canada lane</div>
+    <h1>Rate control</h1>
+    <p class="login-sub">Sign in to review the published rate card, local margin settings and the quote records stored in this browser.</p>
+    <form id="loginForm">
+      <label for="password">Access password</label>
+      <input id="password" type="password" autocomplete="current-password" required placeholder="••••••••••••">
+      <button class="btn btn-solid btn-block" type="submit">Enter console <span>→</span></button>
+      <p class="login-error" id="loginError" role="alert"></p>
+    </form>
+    <a class="login-back" href="index.html">← Back to the public quote desk</a>
+  </div>
+</section>
+
+<!-- ---------------------------- DASHBOARD ---------------------------- -->
+<div class="admin" id="adminView" hidden>
+  <header class="admin-top">
+    <a class="admin-brand" href="index.html"><img src="logo-light.png" alt="Global Vertical"></a>
+    <div class="admin-top-mid">
+      <span class="admin-kicker">Rate control</span>
+      <span class="admin-ver" id="topVersion">—</span>
+    </div>
+    <div class="admin-top-right">
+      <a class="admin-link" href="index.html" target="_blank" rel="noopener">View site ↗</a>
+      <button class="admin-logout" id="logoutBtn" type="button">Sign out</button>
+    </div>
+  </header>
+
+  <div class="admin-wrap">
+    <div class="static-banner">
+      <b>Public static edition.</b> Rates are bundled in <code>rates-data.js</code> and served by GitHub Pages.
+      FX and margin saved here apply to quotes made in this browser only; publish a new
+      <code>rates-data.js</code> to update the live site for everyone.
+    </div>
+
+    <nav class="tabs" id="tabs">
+      <button class="tab active" data-tab="overview">Overview</button>
+      <button class="tab" data-tab="rates">Rate card</button>
+      <button class="tab" data-tab="records">Quote records</button>
+      <button class="tab" data-tab="publish">Publishing</button>
+    </nav>
+
+    <section class="panel active" data-panel="overview">
+      <div class="stat-grid">
+        <div class="stat">
+          <div class="stat-k">Rate card</div>
+          <div class="stat-v" id="statVersion">—</div>
+          <div class="stat-sub" id="statUpdated">—</div>
+        </div>
+        <div class="stat">
+          <div class="stat-k">FX</div>
+          <div class="stat-v">1 : <span id="statFx">6.50</span></div>
+          <div class="stat-sub">USD → RMB</div>
+        </div>
+        <div class="stat">
+          <div class="stat-k">Quotes on this device</div>
+          <div class="stat-v" id="statQuotes">0</div>
+          <div class="stat-sub">browser backup</div>
+        </div>
+        <div class="stat">
+          <div class="stat-k">Lanes published</div>
+          <div class="stat-v" id="statLanes">4</div>
+          <div class="stat-sub">pickup · sea · fast · air</div>
+        </div>
+      </div>
+
+      <div class="panel-split">
+        <div class="card">
+          <div class="card-head">
+            <h2>Margin ladder</h2>
+            <span class="card-tag">volume based · 8–20%</span>
+          </div>
+          <table class="mini-table" id="marginTable">
+            <thead><tr><th>Chargeable weight</th><th>Margin</th><th>USD per RMB 1</th></tr></thead>
+            <tbody></tbody>
+          </table>
+          <p class="card-note">Higher volume earns a thinner margin. Everything above is clamped to the 8–20% policy band.</p>
+        </div>
+        <div class="card">
+          <div class="card-head">
+            <h2>Latest quotes</h2>
+            <a class="card-link" href="#records" data-goto="records">All records →</a>
+          </div>
+          <div class="latest" id="latestQuotes"></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="panel" data-panel="rates">
+      <div class="panel-head">
+        <div>
+          <h2>Rate card &amp; conversion</h2>
+          <p>Carrier cost stays in RMB. FX and margin convert it to the customer’s USD price.</p>
+        </div>
+        <div class="rate-actions">
+          <label class="inline-field"><span>FX (RMB per USD)</span><input id="fxInput" type="number" step="0.01" min="4" max="12"></label>
+          <label class="inline-field"><span>Validity (days)</span><input id="validityInput" type="number" step="1" min="1" max="60"></label>
+          <button class="btn btn-ink btn-sm" id="saveSettings" type="button">Save</button>
+        </div>
+      </div>
+
+      <div class="margin-editor" id="marginEditor"></div>
+
+      <div class="table-scroll">
+        <table class="admin-table" id="rateMatrix">
+          <thead>
+            <tr><th>Destination</th><th>Standard sea</th><th>Fast sea</th><th>Air express</th><th>Priority air</th></tr>
+          </thead>
+          <tbody></tbody>
+        </table>
+      </div>
+      <p class="card-note">USD per kg for a 100 kg commercial shipment, door delivery and margin included. The RMB lane cost is printed beneath.</p>
+    </section>
+
+    <section class="panel" data-panel="records">
+      <div class="panel-head">
+        <div>
+          <h2>Quote records</h2>
+          <p>Every quote made in this browser is stored locally. Export the CSV for a permanent backup.</p>
+        </div>
+        <div class="records-actions">
+          <input id="searchInput" type="search" placeholder="Search ref, product, city, postal…">
+          <button class="btn btn-ghost btn-sm" id="exportCsv" type="button">Export CSV</button>
+        </div>
+      </div>
+      <div class="table-scroll">
+        <table class="admin-table records-table" id="recordsTable">
+          <thead>
+            <tr><th>Time</th><th>Ref</th><th>Product</th><th>Destination</th><th>Weight</th><th>Pickup</th><th>Sea</th><th>Air</th><th></th></tr>
+          </thead>
+          <tbody></tbody>
+        </table>
+      </div>
+      <p class="card-note" id="recordsNote">—</p>
+    </section>
+
+    <section class="panel" data-panel="publish">
+      <div class="panel-head">
+        <div>
+          <h2>Publishing the monthly rate card</h2>
+          <p>The public site is static: the live card is the <code>rates-data.js</code> file in this repository.</p>
+        </div>
+      </div>
+      <div class="card">
+        <ol class="steps-list" style="font-size:12.5px;line-height:2">
+          <li>In the local console, upload the new <code>加拿大专线报价</code> Excel and publish it.</li>
+          <li>Export <code>rates-data.js</code> (the console bundles the parsed card).</li>
+          <li>In this GitHub repository, open <code>rates-data.js</code> → <b>Edit</b> → replace the contents → commit.</li>
+          <li>GitHub Pages redeploys in ~40 seconds; every visitor sees the new card.</li>
+        </ol>
+        <p class="card-note">FX and margin are applied live from the bundled settings; changing them here is a local preview only.</p>
+      </div>
+      <div class="card" style="margin-top:16px">
+        <div class="card-head"><h2>Files in the repo</h2></div>
+        <table class="mini-table">
+          <tbody>
+            <tr><td><code>index.html</code> · quote desk</td><td>customer-facing site</td></tr>
+            <tr><td><code>quote.html</code> · A4 quotation</td><td>print / save as PDF</td></tr>
+            <tr><td><code>rates-data.js</code></td><td>published rate card + settings</td></tr>
+            <tr><td><code>pricing.js</code></td><td>nearest warehouse + four plans</td></tr>
+            <tr><td><code>assets</code> (flat)</td><td>fonts, logo, QR, styles</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+  </div>
+</div>
+
+<div class="toast" id="toast" role="status"></div>
+<script src="rates-data.js"></script>
+<script src="pricing.js"></script>
+<script src="admin-static.js"></script>
+</body>
+</html>

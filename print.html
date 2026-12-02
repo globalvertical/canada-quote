@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Quotation — Global Vertical</title>
+<meta name="robots" content="noindex">
+<link rel="icon" href="logo.png">
+<link rel="stylesheet" href="fonts.css">
+<style id="pcss"></style>
+<style>
+  .no-print {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 50; height: 54px;
+    display: flex; align-items: center; gap: 12px; padding: 0 16px;
+    background: #0A1521; color: #F7F3EA; box-shadow: 0 6px 24px rgba(0,0,0,.25);
+    font: 500 10px/1 "Inter", "Segoe UI", sans-serif; letter-spacing: .12em; text-transform: uppercase;
+  }
+  .no-print .brand { font-family: "Cormorant Garamond", Georgia, serif; font-size: 18px; letter-spacing: .2em; }
+  .no-print .hint { color: rgba(247,243,234,.5); letter-spacing: .04em; text-transform: none; font-weight: 400; }
+  .no-print .spacer { flex: 1; }
+  .no-print button, .no-print a {
+    display: inline-flex; align-items: center; height: 34px; padding: 0 14px;
+    border: 1px solid rgba(247,243,234,.3); background: transparent; color: #F7F3EA;
+    font: inherit; cursor: pointer; text-decoration: none;
+  }
+  .no-print button { background: #B07A45; border-color: #B07A45; }
+  .no-print a:hover { background: rgba(255,255,255,.08); }
+  .no-print button:hover { background: #C08A55; }
+  .missing { padding: 22vh 24px; text-align: center; font: 14px/1.7 "Inter", sans-serif; color: #3A3F46; }
+  @media print {
+    .no-print, .missing { display: none !important; }
+  }
+  @media (max-width: 720px) {
+    .no-print .hint { display: none; }
+    .no-print .brand { font-size: 14px; }
+    .no-print { padding: 0 10px; gap: 8px; }
+    .no-print button, .no-print a { padding: 0 9px; font-size: 9px; }
+  }
+</style>
+</head>
+<body>
+<div class="no-print">
+  <span class="brand">GLOBAL VERTICAL</span>
+  <span class="hint">In the print dialog choose “Save as PDF” — margins are already zero.</span>
+  <span class="spacer"></span>
+  <button id="printBtn" type="button">Print / Save as PDF</button>
+  <a href="index.html">Back</a>
+</div>
+<div id="doc"></div>
+
+<script src="rates-data.js"></script>
+<script src="print.js"></script>
+<script>
+(function () {
+  var ref = new URLSearchParams(location.search).get('ref');
+  var list = [];
+  try { list = JSON.parse(localStorage.getItem('gv-quotes') || '[]'); } catch (e) { list = []; }
+  var q = list.filter(function (x) { return x.ref === ref; })[0];
+  var doc = document.getElementById('doc');
+
+  if (!q) {
+    doc.className = 'missing';
+    doc.innerHTML = '<p><strong>Quotation not found on this device.</strong><br>' +
+      'Quotes are stored in this browser only. Generate the quote again on the quote desk, ' +
+      'or ask us on WhatsApp for a copy.</p><p><a href="index.html">← Back to the quote desk</a></p>';
+    document.getElementById('printBtn').style.display = 'none';
+    return;
+  }
+
+  var saved = {};
+  try { saved = JSON.parse(localStorage.getItem('gv-settings') || '{}'); } catch (e) { saved = {}; }
+  var settings = Object.assign({}, window.GV_SETTINGS, saved);
+  var full = window.GVPrint.renderPrint(q, settings);
+  var cssMatch = full.match(/<style>([\s\S]*?)<\/style>/);
+  var bodyMatch = full.match(/<body>([\s\S]*?)<\/body>/);
+  if (cssMatch) document.getElementById('pcss').textContent = cssMatch[1];
+  doc.innerHTML = bodyMatch ? bodyMatch[1] : full;
+  document.title = 'Quotation ' + q.ref + ' — Global Vertical';
+
+  document.getElementById('printBtn').addEventListener('click', function () { window.print(); });
+  if (new URLSearchParams(location.search).get('noprint') !== '1') {
+    setTimeout(function () { try { window.print(); } catch (e) { /* manual button */ } }, 900);
+  }
+})();
+</script>
+</body>
+</html>
